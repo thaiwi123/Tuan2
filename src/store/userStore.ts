@@ -1,18 +1,15 @@
 import { create } from "zustand";
 
-type User = {
+interface UserState {
   email: string;
-  token: string;
-};
-
-type UserState = {
-  user: User | null;
-  login: (email: string) => void;
-  logout: () => void;
-};
+  setEmail: (email: string) => void;
+  clearEmail: () => void;
+  isLoggedIn: boolean;
+}
 
 export const useUserStore = create<UserState>((set) => ({
-  user: null,
-  login: (email) => set({ user: { email, token: "fake-token-123" } }),
-  logout: () => set({ user: null }),
+  email: "",
+  isLoggedIn: false,
+  setEmail: (email) => set({ email, isLoggedIn: true }),
+  clearEmail: () => set({ email: "", isLoggedIn: false }),
 }));
